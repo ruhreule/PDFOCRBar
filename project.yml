@@ -1,0 +1,39 @@
+name: PDFOCRBar
+options:
+  bundleIdPrefix: de.barann
+  deploymentTarget:
+    macOS: "12.0"
+  xcodeVersion: "16.0"
+  defaultConfig: Debug
+
+settings:
+  SWIFT_VERSION: 5.9
+  MACOSX_DEPLOYMENT_TARGET: "12.0"
+  ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  PDFOCRBar:
+    type: application
+    platform: macOS
+    deploymentTarget: "12.0"
+    sources:
+      - path: Sources/PDFOCRBar
+        excludes:
+          - "**/*.plist"
+    resources:
+      - Sources/PDFOCRBar/Info.plist
+    info:
+      path: Sources/PDFOCRBar/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.barann.pdfocr
+        PRODUCT_NAME: PDFOCRBar
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_IDENTITY: "-"
+        INFOPLIST_FILE: Sources/PDFOCRBar/Info.plist
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: PDFOCRBar.Debug.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: PDFOCRBar.entitlements
